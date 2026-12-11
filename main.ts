@@ -41,11 +41,11 @@ const MIN_BUY = SOL / 100n; // 0.01 SOL guardrail round-trip floor
 const BUY_COOLDOWN_SLOTS = 30;
 const REENTRY_COOLDOWN_SLOTS = 240;
 
-const STOP_LOSS = -0.08;
-const TRAIL_ARM = 0.03; // trailing exit arms once peak gain reaches +3%
-const TRAIL_GIVEBACK = 0.06; // exit 6% below the peak price
-const TAKE_PROFIT = 0.25; // sell half at +25%
-const TIME_STOP_SLOTS = 500;
+const STOP_LOSS = -0.06;
+const TRAIL_ARM = 0.04; // trailing exit arms once peak gain reaches +4%
+const TRAIL_GIVEBACK = 0.04; // exit 4% below the peak price
+const TAKE_PROFIT = 0.15; // sell half at +15%
+const TIME_STOP_SLOTS = 350;
 const PYRAMID_STEP = 1.05; // next tranche needs +5% over last buy price
 const FADE_MIN_HOLD = 120;
 const FADE_NET = -(SOL / 2n); // 20-slot net outflow that ends a stale trade
