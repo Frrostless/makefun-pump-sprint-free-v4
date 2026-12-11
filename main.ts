@@ -26,13 +26,13 @@ import {
 const SOL = LAMPORTS_PER_SOL;
 const WINDOW_SLOTS = 40; // flow window for momentum confirmation
 const HISTORY_SLOTS = 160; // trades retained per curve
-const MIN_NET_INFLOW = (SOL * 25n) / 10n; // 2.5 SOL
-const MIN_BUYS = 8;
-const MIN_BUYERS = 6;
-const RISE_MIN = 0.15;
-const RISE_MAX = 0.8;
-const HIGH_PROXIMITY = 0.97; // price at least 97% of window high
-const ACCEL_MIN = 1.0; // newer half of window vs older half
+const MIN_NET_INFLOW = SOL * 4n; // 4 SOL
+const MIN_BUYS = 12;
+const MIN_BUYERS = 8;
+const RISE_MIN = 0.2;
+const RISE_MAX = 0.6;
+const HIGH_PROXIMITY = 0.98; // price at least 98% of window high
+const ACCEL_MIN = 1.25; // newer half of window vs older half
 
 const TRANCHE = SOL / 10n; // 0.1 SOL per entry step
 const PER_COIN_CAP = (SOL * 3n) / 10n; // 0.3 SOL
