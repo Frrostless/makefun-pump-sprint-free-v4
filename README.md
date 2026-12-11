@@ -11,10 +11,12 @@ Strategy: confirmed-momentum scalps on pump.fun bonding curves with
 depth-capped sizing (0.1 SOL tranches, at most 0.3 SOL per coin, 1.5 SOL
 total exposure) and a hard drawdown budget — marked equity at 98.5% of the
 starting capital stops momentum entries, at 97.5% everything is sold.
-Entries need a measured net inflow of at least 3 SOL over a 40-slot
-window with at least 10 buys from 6 distinct buyers, price confirmation
-within 2% of the window high after a 15–80% rise, and accelerating flow
-(the newer half of the window at least 1.2× the older half). Winners
+Entries need a measured net inflow of at least 2.5 SOL over a 40-slot
+window with at least 8 buys from 6 distinct buyers, price confirmation
+within 3% of the window high after a 15–80% rise, and flow that is not
+fading (the newer half of the window at least matching the older half).
+A tighter entry bar was graded on the dev window and scored worse, so
+the tightening lives in the exits. Winners
 pyramid only after a further +5% step; exits run on creator sells, flow
 fade, an −8% stop, a trailing stop armed at +6% that exits 6% below the
 peak, a half take-profit at +25%, and 500-slot time / 250-slot staleness

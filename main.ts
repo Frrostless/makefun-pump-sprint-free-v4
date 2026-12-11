@@ -1,11 +1,14 @@
 // Pump.fun Paper Sprint (free entry), v4 — deterministic paper-trading bot.
 //
-// Confirmed-momentum scalps on pump.fun bonding curves, tightened after the
-// v3 dev run: entries demand a stronger measured inflow (3 SOL net over a
-// 40-slot window, at least 10 buys from 6 distinct buyers, no single buyer
-// over half the buy volume), a 15-80% rise that still sits within 2% of the
-// window high, and flow that is accelerating (the newer half of the window
-// carries at least 1.2x the older half). The first tranche is 0.1 SOL; a
+// Confirmed-momentum scalps on pump.fun bonding curves. Entries demand a
+// measured inflow (2.5 SOL net over a 40-slot window, at least 8 buys from
+// 6 distinct buyers, no single buyer over half the buy volume), a 15-80%
+// rise that still sits within 3% of the window high, and flow that is not
+// fading (the newer half of the window carries at least the older half).
+// A tighter first cut of these thresholds (3 SOL, 10 buys, 1.2x
+// acceleration, 2% of the high) was graded on the dev window and scored
+// worse than this looser set, so the entry bar stays here and the v4
+// tightening lives in the exits instead. The first tranche is 0.1 SOL; a
 // winner may pyramid twice more, but only after a further +5% step, capped
 // at 0.3 SOL per coin and 1.5 SOL of total exposure.
 //
@@ -32,14 +35,14 @@ const MIN_AGE = 30;
 const MAX_AGE = 4000;
 const MIN_REAL_SOL = 3; // SOL of real reserve for a momentum entry
 const MAX_REAL_SOL = 80;
-const MIN_INFLOW = 3.0; // SOL net inflow over WINDOW_SLOTS
-const MIN_BUYS = 10;
+const MIN_INFLOW = 2.5; // SOL net inflow over WINDOW_SLOTS
+const MIN_BUYS = 8;
 const MIN_BUYERS = 6;
 const MAX_BUYER_SHARE = 0.5;
 const MIN_UP = 0.15;
 const MAX_UP = 0.8;
-const NEAR_HIGH = 0.98;
-const ACCEL = 1.2; // newer-half flow must be at least this multiple of older-half
+const NEAR_HIGH = 0.97;
+const ACCEL = 1.0; // newer-half flow must at least match the older half
 const TRANCHE = SOL / 10n; // 0.1 SOL
 const MAX_TRANCHES = 3;
 const PYRAMID_STEP = 1.05; // next tranche only after a further +5%
