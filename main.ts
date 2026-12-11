@@ -26,14 +26,13 @@ import {
 const SOL = LAMPORTS_PER_SOL;
 const WINDOW_SLOTS = 40; // flow window for momentum confirmation
 const HISTORY_SLOTS = 160; // trades retained per curve
-const MIN_NET_INFLOW = SOL * 4n; // 4 SOL
-const MIN_BUYS = 12;
-const MIN_BUYERS = 8;
-const RISE_MIN = 0.25;
-const RISE_MAX = 0.9;
-const HIGH_PROXIMITY_MIN = 0.88; // buy the pullback, not the top tick
-const HIGH_PROXIMITY_MAX = 0.97; // price at most 97% of window high
-const ACCEL_MIN = 0.8; // newer half of window vs older half
+const MIN_NET_INFLOW = (SOL * 25n) / 10n; // 2.5 SOL
+const MIN_BUYS = 8;
+const MIN_BUYERS = 6;
+const RISE_MIN = 0.15;
+const RISE_MAX = 0.8;
+const HIGH_PROXIMITY = 0.97; // price at least 97% of window high
+const ACCEL_MIN = 1.0; // newer half of window vs older half
 
 const TRANCHE = SOL / 10n; // 0.1 SOL per entry step
 const PER_COIN_CAP = (SOL * 3n) / 10n; // 0.3 SOL
@@ -42,11 +41,11 @@ const MIN_BUY = SOL / 100n; // 0.01 SOL guardrail round-trip floor
 const BUY_COOLDOWN_SLOTS = 30;
 const REENTRY_COOLDOWN_SLOTS = 240;
 
-const STOP_LOSS = -0.06;
-const TRAIL_ARM = 0.04; // trailing exit arms once peak gain reaches +4%
-const TRAIL_GIVEBACK = 0.04; // exit 4% below the peak price
-const TAKE_PROFIT = 0.15; // sell half at +15%
-const TIME_STOP_SLOTS = 350;
+const STOP_LOSS = -0.08;
+const TRAIL_ARM = 0.03; // trailing exit arms once peak gain reaches +3%
+const TRAIL_GIVEBACK = 0.06; // exit 6% below the peak price
+const TAKE_PROFIT = 0.25; // sell half at +25%
+const TIME_STOP_SLOTS = 500;
 const PYRAMID_STEP = 1.05; // next tranche needs +5% over last buy price
 const FADE_MIN_HOLD = 120;
 const FADE_NET = -(SOL / 2n); // 20-slot net outflow that ends a stale trade
@@ -207,10 +206,8 @@ function momentumConfirmed(s: WindowStats): boolean {
     s.buyers >= MIN_BUYERS &&
     s.rise >= RISE_MIN &&
     s.rise <= RISE_MAX &&
-    s.highProximity >= HIGH_PROXIMITY_MIN &&
-    s.highProximity <= HIGH_PROXIMITY_MAX &&
-    s.accel >= ACCEL_MIN &&
-    s.recentNet > 0n
+    s.highProximity >= HIGH_PROXIMITY &&
+    s.accel >= ACCEL_MIN
   );
 }
 
