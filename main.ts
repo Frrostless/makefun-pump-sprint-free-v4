@@ -50,9 +50,9 @@ const PYRAMID_STEP = 1.05; // next tranche needs +5% over last buy price
 const FADE_MIN_HOLD = 120;
 const FADE_NET = -(SOL / 2n); // 20-slot net outflow that ends a stale trade
 
-const PROBE_SIZE = SOL / 50n; // 0.02 SOL
+const PROBE_SIZE = SOL / 100n; // 0.01 SOL (guardrail floor: cheapest round trip)
 const PROBE_MIN_RESERVE = SOL * 30n; // real reserve at least 30 SOL
-const PROBE_TARGET = 24; // bank a buffer above the 20-coin guardrail
+const PROBE_TARGET = 21; // bank a small buffer above the 20-coin guardrail
 
 const HALT_NEW_AT = 0.985; // equity / start: stop momentum entries
 const FLATTEN_AT = 0.975; // equity / start: sell everything, stop buying
