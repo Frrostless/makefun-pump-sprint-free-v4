@@ -24,7 +24,8 @@ import {
 // ------------------------------------------------------------------ tuning
 
 const SOL = LAMPORTS_PER_SOL;
-const WINDOW_SLOTS = 40; // flow window for momentum confirmation
+const WINDOW_SLOTS = 60; // flow window for momentum confirmation
+const ENTRY_MIN_RESERVE = SOL * 25n; // momentum entries need real depth
 const HISTORY_SLOTS = 160; // trades retained per curve
 const MIN_NET_INFLOW = (SOL * 25n) / 10n; // 2.5 SOL
 const MIN_BUYS = 8;
@@ -361,6 +362,7 @@ function entryOrders(state: BotState, batch: Batch, momentumAllowed: boolean): O
     for (const [mint, w] of watches) {
       const curve = state.curves.get(mint);
       if (!curve || curve.complete) continue;
+      if (curve.real_quote_reserves < ENTRY_MIN_RESERVE) continue;
       if (batch.slot < (cooldownUntil.get(mint) ?? 0)) continue;
       const s = windowStats(w, batch.slot);
       if (s && momentumConfirmed(s)) candidates.push({ mint, stats: s });
