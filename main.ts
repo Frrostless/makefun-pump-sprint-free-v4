@@ -54,8 +54,8 @@ const PROBE_SIZE = SOL / 100n; // 0.01 SOL (guardrail floor: cheapest round trip
 const PROBE_MIN_RESERVE = SOL * 30n; // real reserve at least 30 SOL
 const PROBE_TARGET = 21; // bank a small buffer above the 20-coin guardrail
 
-const HALT_NEW_AT = 0.972; // equity / start: stop momentum entries
-const FLATTEN_AT = 0.962; // equity / start: sell everything, stop buying
+const HALT_NEW_AT = 0.985; // equity / start: stop momentum entries
+const FLATTEN_AT = 0.975; // equity / start: sell everything, stop buying
 
 const BUY_SLIPPAGE_BPS = 800;
 const SELL_SLIPPAGE_BPS = 1200;
