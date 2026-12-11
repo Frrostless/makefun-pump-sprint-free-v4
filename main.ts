@@ -35,19 +35,19 @@ const HIGH_PROXIMITY = 0.97; // price at least 97% of window high
 const ACCEL_MIN = 1.0; // newer half of window vs older half
 
 const TRANCHE = SOL / 10n; // 0.1 SOL per entry step
-const PER_COIN_CAP = SOL / 2n; // 0.5 SOL
+const PER_COIN_CAP = (SOL * 3n) / 10n; // 0.3 SOL
 const TOTAL_CAP = (SOL * 15n) / 10n; // 1.5 SOL
 const MIN_BUY = SOL / 100n; // 0.01 SOL guardrail round-trip floor
 const BUY_COOLDOWN_SLOTS = 30;
 const REENTRY_COOLDOWN_SLOTS = 240;
 
-const STOP_LOSS = -0.1;
-const TRAIL_ARM = 0.08; // trailing exit arms once peak gain reaches +8%
-const TRAIL_GIVEBACK = 0.12; // exit 12% below the peak price: let winners run
-const TAKE_PROFIT = 0.5; // sell half at +50%
-const TIME_STOP_SLOTS = 900;
-const PYRAMID_STEP = 1.03; // next tranche needs +3% over last buy price
-const FADE_MIN_HOLD = 100000; // fade exit disabled: it dumped recoverable trades
+const STOP_LOSS = -0.06;
+const TRAIL_ARM = 0.04; // trailing exit arms once peak gain reaches +4%
+const TRAIL_GIVEBACK = 0.04; // exit 4% below the peak price
+const TAKE_PROFIT = 0.15; // sell half at +15%
+const TIME_STOP_SLOTS = 350;
+const PYRAMID_STEP = 1.05; // next tranche needs +5% over last buy price
+const FADE_MIN_HOLD = 120;
 const FADE_NET = -(SOL / 2n); // 20-slot net outflow that ends a stale trade
 
 const PROBE_SIZE = SOL / 100n; // 0.01 SOL (guardrail floor: cheapest round trip)
